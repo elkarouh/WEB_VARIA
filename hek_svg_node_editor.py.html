@@ -1,0 +1,251 @@
+<html>
+    <head>
+        <link href="#" rel="shortcut icon"/>
+        <script src="plain-draggable.min.js"></script>
+        <script src="leader-line.min.js"></script>
+        <script>var _pyfunc_op_contains = function op_contains (a, b) { // nargs: 2
+    if (b == null) {
+    } else if (Array.isArray(b)) {
+        for (var i=0; i<b.length; i++) {if (_pyfunc_op_equals(a, b[i]))
+                                           return true;}
+        return false;
+    } else if (b.constructor === Object) {
+        for (var k in b) {if (a == k) return true;}
+        return false;
+    } else if (b.constructor == String) {
+        return b.indexOf(a) >= 0;
+    } var e = Error('Not a container: ' + b); e.name='TypeError'; throw e;
+};
+var _pyfunc_op_equals = function op_equals (a, b) { // nargs: 2
+    var a_type = typeof a;
+    // If a (or b actually) is of type string, number or boolean, we don't need
+    // to do all the other type checking below.
+    if (a_type === "string" || a_type === "boolean" || a_type === "number") {
+        return a == b;
+    }
+
+    if (a == null || b == null) {
+    } else if (Array.isArray(a) && Array.isArray(b)) {
+        var i = 0, iseq = a.length == b.length;
+        while (iseq && i < a.length) {iseq = op_equals(a[i], b[i]); i+=1;}
+        return iseq;
+    } else if (a.constructor === Object && b.constructor === Object) {
+        var akeys = Object.keys(a), bkeys = Object.keys(b);
+        akeys.sort(); bkeys.sort();
+        var i=0, k, iseq = op_equals(akeys, bkeys);
+        while (iseq && i < akeys.length)
+            {k=akeys[i]; iseq = op_equals(a[k], b[k]); i+=1;}
+        return iseq;
+    } return a == b;
+};
+var _pyfunc_op_instantiate = function (ob, args) { // nargs: 2
+    if ((typeof ob === "undefined") ||
+            (typeof window !== "undefined" && window === ob) ||
+            (typeof global !== "undefined" && global === ob))
+            {throw "Class constructor is called as a function.";}
+    for (var name in ob) {
+        if (Object[name] === undefined &&
+            typeof ob[name] === 'function' && !ob[name].nobind) {
+            ob[name] = ob[name].bind(ob);
+            ob[name].__name__ = name;
+        }
+    }
+    if (ob.__init__) {
+        ob.__init__.apply(ob, args);
+    }
+};
+var _pymeth_append = function (x) { // nargs: 1
+    if (!Array.isArray(this)) return this.append.apply(this, arguments);
+    this.push(x);
+};
+var JAVASCRIPT;
+JAVASCRIPT = function flx_JAVASCRIPT () {
+    var DraggableNode, attr, attr_name, attributes, currentElement, end_node, end_node_id, end_slot_id, line, my_draggable_nodes, onClick, options, start_node, start_node_id, start_slot_id, stub7_seq, stub8_seq, stub9_seq;
+    DraggableNode = function () {
+        _pyfunc_op_instantiate(this, arguments);
+    }
+    DraggableNode.prototype._base_class = Object;
+    DraggableNode.prototype.__name__ = "DraggableNode";
+    
+    DraggableNode.prototype.__init__ = function (nodeEl) {
+        var node, rectElm1, rectHandle;
+        node = new PlainDraggable(nodeEl, {onMove:this.onMove, onDragEnd:this.onDragEnd, onDragStart:this.onDragStart, contains:this.contains});
+        console.log((node.element.id + ": ") + JSON.stringify(node.rect));
+        this.connections = [];
+        if (false) {
+            rectElm1 = nodeEl.getBoundingClientRect();
+            rectHandle = handle.getBoundingClientRect();
+            this.boundElm1 = {minLeft:(rectElm1.left - rectHandle.width), maxLeft:rectElm1.right, minTop:(rectElm1.top - rectHandle.height), maxTop:rectElm1.bottom};
+        }
+        return null;
+    };
+
+    DraggableNode.prototype.contains = function (handle, position) {
+        return (position.left >= this.boundElm1.minLeft) && (position.left <= this.boundElm1.maxLeft) && (position.top >= this.boundElm1.minTop) && (position.top <= this.boundElm1.maxTop);
+    };
+
+    DraggableNode.prototype.onDragStart = function () {
+        var conn, stub1_seq, stub2_itr;
+        stub1_seq = this.connections;
+        if ((typeof stub1_seq === "object") && (!Array.isArray(stub1_seq))) { stub1_seq = Object.keys(stub1_seq);}
+        for (stub2_itr = 0; stub2_itr < stub1_seq.length; stub2_itr += 1) {
+            conn = stub1_seq[stub2_itr];
+            conn.dash = true;
+        }
+        return null;
+    };
+
+    DraggableNode.prototype.onDragEnd = function () {
+        var conn, stub3_seq, stub4_itr;
+        stub3_seq = this.connections;
+        if ((typeof stub3_seq === "object") && (!Array.isArray(stub3_seq))) { stub3_seq = Object.keys(stub3_seq);}
+        for (stub4_itr = 0; stub4_itr < stub3_seq.length; stub4_itr += 1) {
+            conn = stub3_seq[stub4_itr];
+            conn.dash = false;
+        }
+        return null;
+    };
+
+    DraggableNode.prototype.onMove = function () {
+        var conn, stub5_seq, stub6_itr;
+        stub5_seq = this.connections;
+        if ((typeof stub5_seq === "object") && (!Array.isArray(stub5_seq))) { stub5_seq = Object.keys(stub5_seq);}
+        for (stub6_itr = 0; stub6_itr < stub5_seq.length; stub6_itr += 1) {
+            conn = stub5_seq[stub6_itr];
+            conn.position();
+        }
+        return null;
+    };
+
+
+    my_draggable_nodes = ({});
+    stub7_seq = document.getElementsByClassName("draggable");
+    for (currentElement in stub7_seq) {
+        if (!stub7_seq.hasOwnProperty(currentElement)){ continue; }
+        currentElement = stub7_seq[currentElement];
+        my_draggable_nodes[currentElement.id] = new DraggableNode(currentElement);
+    }
+    stub9_seq = document.getElementsByClassName("connection");
+    for (currentElement in stub9_seq) {
+        if (!stub9_seq.hasOwnProperty(currentElement)){ continue; }
+        currentElement = stub9_seq[currentElement];
+        attributes = currentElement.attributes;
+        start_slot_id = currentElement.getAttribute("start-slot");
+        end_slot_id = currentElement.getAttribute("end-slot");
+        line = new LeaderLine(document.getElementById(start_slot_id), document.getElementById(end_slot_id));
+        options = ({});
+        stub8_seq = attributes;
+        for (attr in stub8_seq) {
+            if (!stub8_seq.hasOwnProperty(attr)){ continue; }
+            attr = stub8_seq[attr];
+            if ((!_pyfunc_op_contains(attr.name, ["start-node", "end-node", "start-slot", "end-slot", "visibility", "class"]))) {
+                attr_name = attr.name;
+                if (_pyfunc_op_equals(attr.name, "endsocket")) {
+                    attr_name = "endSocket";
+                } else if (_pyfunc_op_equals(attr.name, "startsocket")) {
+                    attr_name = "startSocket";
+                } else if (_pyfunc_op_equals(attr.name, "startplug")) {
+                    attr_name = "startPlug";
+                } else if (_pyfunc_op_equals(attr.name, "endplug")) {
+                    attr_name = "endPlug";
+                } else if (_pyfunc_op_equals(attr.name, "startplugsize")) {
+                    attr_name = "startPlugSize";
+                } else if (_pyfunc_op_equals(attr.name, "endplugsize")) {
+                    attr_name = "endPlugSize";
+                } else if (_pyfunc_op_equals(attr.name, "endplugoutline")) {
+                    attr_name = "endPlugOutline";
+                }
+                if (_pyfunc_op_equals(attr_name, "size")) {
+                    line.size = attr.value;
+                    console.log("99999999999999999999999 " + attr.value);
+                    options[attr_name] = attr.value;
+                } else if (_pyfunc_op_equals(attr_name, "startPlugSize")) {
+                    line.startPlugSize = attr.value;
+                } else if (_pyfunc_op_equals(attr_name, "endPlugSize")) {
+                    line.endPlugSize = attr.value;
+                } else if (_pyfunc_op_equals(attr_name, "outline")) {
+                    line.outline = true;
+                } else if (_pyfunc_op_equals(attr_name, "startPlugOutline")) {
+                    line.startPlugOutline = true;
+                } else if (_pyfunc_op_equals(attr_name, "endPlugOutline")) {
+                    line.endPlugOutline = true;
+                } else {
+                    options[attr_name] = attr.value;
+                }
+            }
+        }
+        console.log(options);
+        console.log("line size= " + line.size);
+        line.setOptions(options);
+        start_node_id = currentElement.getAttribute("start-node");
+        end_node_id = currentElement.getAttribute("end-node");
+        start_node = document.getElementById(start_node_id);
+        end_node = document.getElementById(end_node_id);
+        _pymeth_append.call((my_draggable_nodes[start_node_id].connections), line);
+        _pymeth_append.call((my_draggable_nodes[end_node_id].connections), line);
+    }
+    onClick = (function flx_onClick () {
+        alert("HELLO");
+        return null;
+    }).bind(this);
+
+    Process_4.addEventListener("click", onClick);
+    return null;
+};
+</script>
+        <script>window.addEventListener("load", JAVASCRIPT)</script>
+    </head>
+    <body style="overflow: hidden; background: #1a1a1a;">    
+        <svg width="755.9055118000001" height="755.9055118000001" transform="translate(0.0, 0.0)" viewbox="-30 -18.0 803.9055118000001 803.9055118000001" xmlns="http://www.w3.org/2000/svg" style="background: aquamarine; border-radius: 8px;">        
+            <defs>
+                <marker id="h-0" markerWidth="10" markerHeight="5" refY="2.5" orient="auto">                
+                    <polygon points="0 0, 10 2.5, 0 5" fill="#000"></polygon>
+                </marker>
+            </defs>
+            <line x1="0.0" y1="755.9055118000001" x2="735.9055118" y2="755.9055118000002" stroke="#000" stroke-width="1.75" marker-end="url(#h-0)"></line>
+            <defs>
+                <marker id="h-1" markerWidth="10" markerHeight="5" refY="2.5" orient="auto">                
+                    <polygon points="0 0, 10 2.5, 0 5" fill="#000"></polygon>
+                </marker>
+            </defs>
+            <line x1="0.0" y1="755.9055118000001" x2="4.563356778415361e-14" y2="20.0" stroke="#000" stroke-width="1.75" marker-end="url(#h-1)"></line>
+            <text x="735.9055118000001" y="736.9055118000001" width="70" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">x-axis</text>
+            <text x="20.0" y="21.0" width="70" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">y-axis</text>
+            <circle cx="680.3149606200001" cy="75.59055118000003" r="4" fill="green"></circle>
+            <rect x="650.3149606200001" y="45.090551180000034" width="60" height="21.0" fill="#fffd" stroke="green" rx="5" stroke-width="1.75"></rect>
+            <text x="680.3149606200001" y="56.590551180000034" width="60" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">point</text>
+            <circle cx="302.36220472" cy="604.72440944" r="4" fill="blue"></circle>
+            <rect x="292.36220472" y="574.22440944" width="20" height="21.0" fill="#fffd" stroke="blue" rx="5" stroke-width="1.75"></rect>
+            <text x="302.36220472" y="585.72440944" width="20" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">c</text>
+            <circle cx="453.54330708000003" cy="377.95275590000006" r="4" fill="black"></circle>
+            <rect x="443.54330708000003" y="347.45275590000006" width="20" height="21.0" fill="#fffd" stroke="black" rx="5" stroke-width="1.75"></rect>
+            <text x="453.54330708000003" y="358.95275590000006" width="20" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">d</text>
+            <line x1="453.54330708000003" y1="755.9055118000001" x2="453.54330708000003" y2="377.95275590000006" stroke="black" stroke-width="1" stroke-dasharray="5,3"></line>
+            <line x1="0" y1="377.95275590000006" x2="453.54330708000003" y2="377.95275590000006" stroke="black" stroke-width="1" stroke-dasharray="5,3"></line>
+            <rect x="437.54330708000003" y="759.5055118000001" width="32" height="16.8" fill="#fffd" stroke="black" rx="5" stroke-width="1"></rect>
+            <text x="453.54330708000003" y="768.9055118000001" width="32" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 12px sans-serif">6.0</text>
+            <rect x="-28.0" y="369.5527559000001" width="32" height="16.8" fill="#fffd" stroke="black" rx="5" stroke-width="1"></rect>
+            <text x="-12" y="378.95275590000006" width="32" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 12px sans-serif">5.0</text>
+            <circle cx="604.72440944" cy="151.18110236000007" r="4" fill="red"></circle>
+            <rect x="594.72440944" y="120.68110236000007" width="20" height="21.0" fill="#fffd" stroke="red" rx="5" stroke-width="1.75"></rect>
+            <text x="604.72440944" y="132.18110236000007" width="20" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">e</text>
+            <line x1="604.72440944" y1="755.9055118000001" x2="604.72440944" y2="151.18110236000007" stroke="red" stroke-width="1" stroke-dasharray="5,3"></line>
+            <line x1="0" y1="151.18110236000007" x2="604.72440944" y2="151.18110236000007" stroke="red" stroke-width="1" stroke-dasharray="5,3"></line>
+            <rect x="588.72440944" y="759.5055118000001" width="32" height="16.8" fill="#fffd" stroke="red" rx="5" stroke-width="1"></rect>
+            <text x="604.72440944" y="768.9055118000001" width="32" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 12px sans-serif">8.0</text>
+            <rect x="-28.0" y="142.78110236000006" width="32" height="16.8" fill="#fffd" stroke="red" rx="5" stroke-width="1"></rect>
+            <text x="-12" y="152.18110236000007" width="32" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 12px sans-serif">8.0</text>
+            <line x1="0.0" y1="755.9055118000001" x2="302.36220472" y2="151.18110236000007" stroke="#000" stroke-width="1.75" stroke-dasharray=false></line>
+            <rect x="126.18110236000001" y="443.0433070800001" width="50" height="21.0" fill="#fffd" stroke="#000" rx="5" stroke-width="1.75"></rect>
+            <text x="151.18110236" y="454.5433070800001" width="50" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">line</text>
+            <defs>
+                <marker id="h-2" markerWidth="10" markerHeight="5" refY="2.5" orient="auto">                
+                    <polygon points="0 0, 10 2.5, 0 5" fill="#000"></polygon>
+                </marker>
+            </defs>
+            <line x1="0.0" y1="755.9055118000001" x2="586.8358656200016" y2="462.48757898999924" stroke="#000" stroke-width="1.75" marker-end="url(#h-2)"></line>
+            <rect x="267.36220472" y="594.22440944" width="70" height="21.0" fill="#fffd" stroke="#000" rx="5" stroke-width="1.75"></rect>
+            <text x="302.36220472" y="605.72440944" width="70" fill="#aaa" style="dominant-baseline: middle; text-anchor: middle; font: normal 16px sans-serif">vector</text>
+        </svg>
+    </body>
+</html>
